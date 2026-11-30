@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 5.13.1.1-backpatch-00001
+baseline: v5.13.1+backpatch.baseline
+fixes:
+  - cve: CVE-2023-46120
+    upstream_fix_url: https://github.com/rabbitmq/rabbitmq-java-client/commit/a30f554acaece1d9470df7a5b98259da138bc4c5
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-46120
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-rabbitmq-java-client/commit/8d5911c
+    basis: adapted
+    artifacts:
+      - com.rabbitmq:amqp-client
+    note: New in this release; ported onto 5.13.1; fixed at 5.13.1.1-backpatch-00001 (backpatch-rabbitmq-java-client@8d5911c).
+tests:
+  commit: 8d5911c39fb141668c16af7f41aa310193ed4f7f
+  command: mvn -B -T1 -P!setup-test-cluster -Dgpg.skip=true -Dit.test=ClientTests -Dfailsafe.failIfNoSpecifiedTests=false -Drabbitmqctl.bin=DOCKER:amqp525-rabbit -Dmaven.test.failure.ignore=true clean verify
+  runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
+  report: amqp-client-5.13.1.1-backpatch-00001-tests.zip
+  report_sha256: f3f5cbe5fefbb6e37e4edada9b351a2a1cb8056c691f873fa904d4f20839c64d
+  result: pass
+  note: 202 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 8.0.382 (Central's 5.13.1 jar names Build-Jdk 1.8.0_302), the suite against RabbitMQ 4.0.9 (docker.io rabbitmq:4.0).
