@@ -38,6 +38,7 @@ import org.junit.runners.Suite;
     ChannelRpcTimeoutIntegrationTest.class,
     ValueOrExceptionTest.class,
     BrokenFramesTest.class,
+    MaxInboundMessageSizeTest.class,
     ClonePropertiesTest.class,
     Bug20004Test.class,
     CloseInMainLoop.class,
