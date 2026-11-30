@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 5.25.0.1-backpatch-00008
+release: 5.25.0.1-backpatch-00009
 baseline: v5.25.0+backpatch.baseline
 fixes:
   - cve: CVE-2026-106121
@@ -66,12 +66,20 @@ fixes:
     basis: adapted
     artifacts:
       - com.rabbitmq:amqp-client
-    note: New in this release; ported onto 5.25.0; fixed at 5.25.0.1-backpatch-00008 (backpatch-rabbitmq-java-client@0e6022e..7f3f906).
+    note: Carried from 5.25.0.1-backpatch-00008; ported onto 5.25.0; fixed at 5.25.0.1-backpatch-00008 (backpatch-rabbitmq-java-client@0e6022e..7f3f906).
+  - cve: CVE-2026-63336
+    upstream_fix_url: https://github.com/rabbitmq/rabbitmq-java-client/pull/2001
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-63336
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-rabbitmq-java-client/compare/e047acf~1...62d7ce4
+    basis: adapted
+    artifacts:
+      - com.rabbitmq:amqp-client
+    note: New in this release; ported onto 5.25.0; fixed at 5.25.0.1-backpatch-00009 (backpatch-rabbitmq-java-client@e047acf..62d7ce4).
 tests:
-  commit: 7f3f906ab05c86d99a55b8513f783a122f293ec1
+  commit: 62d7ce47b5876e55b97e1e82fac37a33e917fe86
   command: mvn -B -T1 -P!setup-test-cluster -Dgpg.skip=true -Dit.test=ClientTestSuite -Dfailsafe.failIfNoSpecifiedTests=false -Drabbitmqctl.bin=DOCKER:amqp525-rabbit -Dmaven.test.failure.ignore=true clean verify
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: amqp-client-5.25.0.1-backpatch-00008-tests.zip
-  report_sha256: ba36069a5307d204ef1e994b75bb9ce63de6f6da5bb1b5c57f5c70b92fda9d02
+  report: amqp-client-5.25.0.1-backpatch-00009-tests.zip
+  report_sha256: 9ecb1afffa448ae556f3980b92c60e76420f28ebe5d7423991dbe437bb22e395
   result: pass
-  note: 254 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 8.0.382 (Central's 5.25.0 jar names Build-Jdk-Spec 1.8), the suite against RabbitMQ 4.0.9 (docker.io rabbitmq:4.0, the broker upstream's CI starts).
+  note: "260 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors. Not in this report: src/test/java/com/rabbitmq/client/test/ssl/UnverifiedConnection.java (SslTestSuite needs a TLS broker; not in this suite); src/test/java/com/rabbitmq/client/test/ssl/NioTlsUnverifiedConnection.java (SslTestSuite needs a TLS broker; not in this suite). Built and tested on Zulu 8.0.382 (Central's 5.25.0 jar names Build-Jdk-Spec 1.8), the suite against RabbitMQ 4.0.9 (docker.io rabbitmq:4.0, the broker upstream's CI starts)."
