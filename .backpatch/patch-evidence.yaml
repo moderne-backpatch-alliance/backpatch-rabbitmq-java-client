@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 5.13.1.1-backpatch-00005
+release: 5.13.1.1-backpatch-00006
 baseline: v5.13.1+backpatch.baseline
 fixes:
   - cve: CVE-2023-46120
@@ -42,12 +42,20 @@ fixes:
     basis: backport
     artifacts:
       - com.rabbitmq:amqp-client
-    note: New in this release; ported onto 5.13.1; fixed at 5.13.1.1-backpatch-00005 (backpatch-rabbitmq-java-client@e2cac46).
+    note: Carried from 5.13.1.1-backpatch-00005; ported onto 5.13.1; fixed at 5.13.1.1-backpatch-00005 (backpatch-rabbitmq-java-client@e2cac46).
+  - cve: CVE-2026-106122
+    upstream_fix_url: https://github.com/rabbitmq/rabbitmq-java-client/commit/b8bd750fa8c90690e859b18d6343b34421309020
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-106122
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-rabbitmq-java-client/commit/b8dca0d
+    basis: backport
+    artifacts:
+      - com.rabbitmq:amqp-client
+    note: New in this release; ported onto 5.13.1; fixed at 5.13.1.1-backpatch-00006 (backpatch-rabbitmq-java-client@b8dca0d).
 tests:
-  commit: e2cac46f0b893ec9c13fd3eb82537fa1da79de12
+  commit: b8dca0d9023daa3f7691723e9dd8cc2f73e4855f
   command: mvn -B -T1 -P!setup-test-cluster -Dgpg.skip=true -Dit.test=ClientTests -Dfailsafe.failIfNoSpecifiedTests=false -Drabbitmqctl.bin=DOCKER:amqp525-rabbit -Dmaven.test.failure.ignore=true clean verify
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: amqp-client-5.13.1.1-backpatch-00005-tests.zip
-  report_sha256: 6cc9d5d4d5c99fe3720697ed1effc64745ff011b26e7c6f194522685eee6fd84
+  report: amqp-client-5.13.1.1-backpatch-00006-tests.zip
+  report_sha256: 7ad1a3411bfe114ff2207cade9c94cca98091f8c51aa3ec7dedf2aff88fbab91
   result: pass
-  note: 213 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 8.0.382 (Central's 5.13.1 jar names Build-Jdk 1.8.0_302), the suite against RabbitMQ 4.0.9 (docker.io rabbitmq:4.0).
+  note: 222 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 8.0.382 (Central's 5.13.1 jar names Build-Jdk 1.8.0_302), the suite against RabbitMQ 4.0.9 (docker.io rabbitmq:4.0).
