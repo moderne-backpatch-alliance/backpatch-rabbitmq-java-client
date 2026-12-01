@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 5.13.1.1-backpatch-00009
+release: 5.13.1.1-backpatch-00010
 baseline: v5.13.1+backpatch.baseline
 fixes:
   - cve: CVE-2023-46120
@@ -74,12 +74,20 @@ fixes:
     basis: adapted
     artifacts:
       - com.rabbitmq:amqp-client
-    note: New in this release; ported onto 5.13.1; fixed at 5.13.1.1-backpatch-00009 (backpatch-rabbitmq-java-client@3bfcad5..0e7d429). Under spring-amqp 2.4, validate-server-certificate=false no longer accepts self-signed certificates.
+    note: Carried from 5.13.1.1-backpatch-00009; ported onto 5.13.1; fixed at 5.13.1.1-backpatch-00009 (backpatch-rabbitmq-java-client@3bfcad5..0e7d429). Under spring-amqp 2.4, validate-server-certificate=false no longer accepts self-signed certificates.
+  - cve: CVE-2026-106123
+    upstream_fix_url: https://github.com/rabbitmq/rabbitmq-java-client/commit/daca1875cdb8b8c0acce78f71103b21a05478446
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-106123
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-rabbitmq-java-client/compare/0f4c579~1...8c8ad10
+    basis: adapted
+    artifacts:
+      - com.rabbitmq:amqp-client
+    note: New in this release; ported onto 5.13.1; fixed at 5.13.1.1-backpatch-00010 (backpatch-rabbitmq-java-client@0f4c579..8c8ad10).
 tests:
-  commit: 0e7d429ab8cadad37fa0da85b41bfd7b2fbf4e15
+  commit: 8c8ad1016c4c6822db2db24905a8034a4a843f0d
   command: mvn -B -T1 -P!setup-test-cluster -Dgpg.skip=true -Dit.test=ClientTests -Dfailsafe.failIfNoSpecifiedTests=false -Drabbitmqctl.bin=DOCKER:amqp525-rabbit -Dmaven.test.failure.ignore=true clean verify
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: amqp-client-5.13.1.1-backpatch-00009-tests.zip
-  report_sha256: 6b34d30a3d535d2d7d98d9dbaa519ca5ce0bf19b1811e9f50c777e00b89eee1c
+  report: amqp-client-5.13.1.1-backpatch-00010-tests.zip
+  report_sha256: a3c4c3262758a50f0382a9092d814cee895ba59c3a84d061725257fb41c96e07
   result: pass
-  note: "247 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors. Not in this report: src/test/java/com/rabbitmq/client/test/ssl/UnverifiedConnection.java (SSLTests needs a TLS broker; not in this suite); src/test/java/com/rabbitmq/client/test/ssl/NioTlsUnverifiedConnection.java (SSLTests needs a TLS broker; not in this suite). Built and tested on Zulu 8.0.382 (Central's 5.13.1 jar names Build-Jdk 1.8.0_302), the suite against RabbitMQ 4.0.9 (docker.io rabbitmq:4.0)."
+  note: 252 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 8.0.382 (Central's 5.13.1 jar names Build-Jdk 1.8.0_302), the suite against RabbitMQ 4.0.9 (docker.io rabbitmq:4.0).
