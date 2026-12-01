@@ -36,7 +36,7 @@ public class UnverifiedConnection extends BrokerTestCase {
     public void openConnection()
             throws IOException, TimeoutException {
         try {
-            connectionFactory.useSslProtocol();
+            connectionFactory.useTlsWithNoVerification();
         } catch (NoSuchAlgorithmException ex) {
             throw new IOException(ex.toString());
         } catch (KeyManagementException ex) {
