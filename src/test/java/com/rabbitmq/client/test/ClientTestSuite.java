@@ -90,7 +90,8 @@ import org.junit.platform.suite.api.Suite;
     ValueReaderTest.class,
     InboundFrameMax.class,
     NegotiatedFrameMaxInboundTest.class,
-    UtilsTest.class
+    UtilsTest.class,
+    TlsDefaultVerificationTest.class
 })
 public class ClientTestSuite {
 
