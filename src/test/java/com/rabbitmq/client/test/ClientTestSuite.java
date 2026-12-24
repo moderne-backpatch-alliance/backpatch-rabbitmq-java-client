@@ -87,7 +87,9 @@ import org.junit.platform.suite.api.Suite;
     ValueWriterTest.class,
     ProcedureDescriptionTest.class,
     ConnectionFactoryConfiguratorUriErrorTest.class,
-    ValueReaderTest.class
+    ValueReaderTest.class,
+    InboundFrameMax.class,
+    NegotiatedFrameMaxInboundTest.class
 })
 public class ClientTestSuite {
 

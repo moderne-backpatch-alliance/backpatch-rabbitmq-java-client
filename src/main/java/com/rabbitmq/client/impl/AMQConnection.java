@@ -427,6 +427,11 @@ public class AMQConnection extends ShutdownNotifierComponent implements Connecti
                                    connTune.getFrameMax());
             this._frameMax = frameMax;
 
+            // Inbound payload limit: the smaller of frame_max (less framing
+            // overhead) and the configured message body cap.
+            _frameHandler.setFrameMax(
+                Math.min(this.maxInboundMessageBodySize, frameMax));
+
             int negotiatedHeartbeat =
                 negotiatedMaxValue(this.requestedHeartbeat,
                                    connTune.getHeartbeat());
