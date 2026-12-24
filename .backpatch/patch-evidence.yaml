@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 5.22.0.1-backpatch-00005
+release: 5.22.0.1-backpatch-00006
 baseline: v5.22.0+backpatch.baseline
 fixes:
   - cve: CVE-2026-106121
@@ -42,12 +42,20 @@ fixes:
     basis: backport
     artifacts:
       - com.rabbitmq:amqp-client
-    note: New in this release; ported onto 5.22.0; fixed at 5.22.0.1-backpatch-00005 (backpatch-rabbitmq-java-client@21b75d8).
+    note: Carried from 5.22.0.1-backpatch-00005; ported onto 5.22.0; fixed at 5.22.0.1-backpatch-00005 (backpatch-rabbitmq-java-client@21b75d8).
+  - cve: CVE-2026-69220
+    upstream_fix_url: https://github.com/rabbitmq/rabbitmq-java-client/commit/db89e34809fbc6ba4e946615f297f3684ccd0acc
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-69220
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-rabbitmq-java-client/commit/0603b9d
+    basis: backport
+    artifacts:
+      - com.rabbitmq:amqp-client
+    note: New in this release; ported onto 5.22.0; fixed at 5.22.0.1-backpatch-00006 (backpatch-rabbitmq-java-client@0603b9d).
 tests:
-  commit: 21b75d802870e7d0d26fb8546810b31c9913cf7d
+  commit: 0603b9dc5bf1711a9c85d8544a773e4c55608b32
   command: mvn -B -T1 -P!setup-test-cluster -Dgpg.skip=true -Dit.test=ClientTestSuite -Dfailsafe.failIfNoSpecifiedTests=false -Drabbitmqctl.bin=DOCKER:amqp313-rabbit -Dmaven.test.failure.ignore=true clean verify
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: amqp-client-5.22.0.1-backpatch-00005-tests.zip
-  report_sha256: 50b45c1c843407c8ac7482f51796b47e6bb62f6db870afd1cc64e67c8bb7375d
+  report: amqp-client-5.22.0.1-backpatch-00006-tests.zip
+  report_sha256: 1afc523942dfdc5839ed786c37fac5d530299fe87ef2b1f7d514144d8b680f0b
   result: pass
-  note: 224 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors. Known flake com.rabbitmq.client.test.AMQChannelTest#testRpcTimeoutReplyComesDuringNexRpc failed in the full run and passed when counter.py reran its class alone once, which counts as a pass, because this suite has no rerun of its own; the first run's report is in the archive as FLAKY-first-run-*. 3 of 5 of CVE-2026-69219's tests fail without the fix and pass with it (ValueReaderTest#readFieldValueByteArrayWithClaimedLengthExceedingAvailableDataShouldFail, ValueReaderTest#readLongstrWithClaimedLengthExceedingAvailableDataShouldFail, ValueReaderTest#readLongstrWithClaimedLengthSlightlyExceedingAvailableDataShouldFail). Built and tested on Zulu 8.0.382 (Central's 5.22.0 jar names Build-Jdk-Spec 1.8), the suite against RabbitMQ 3.13.7 (docker.io rabbitmq:3.13, the broker the tag's own CI script starts).
+  note: 228 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors. Known flake com.rabbitmq.client.test.AMQChannelTest#testRpcTimeoutReplyComesDuringNexRpc failed in the full run and passed when counter.py reran its class alone once, which counts as a pass, because this suite has no rerun of its own; the first run's report is in the archive as FLAKY-first-run-*. 2 of 9 of CVE-2026-69220's tests fail without the fix and pass with it (ValueReaderTest#readFieldValueWithExcessiveArrayNestingShouldFailInsteadOfOverflowingTheStack, ValueReaderTest#readFieldValueWithExcessiveTableNestingShouldFailInsteadOfOverflowingTheStack). Built and tested on Zulu 8.0.382 (Central's 5.22.0 jar names Build-Jdk-Spec 1.8), the suite against RabbitMQ 3.13.7 (docker.io rabbitmq:3.13, the broker the tag's own CI script starts).
