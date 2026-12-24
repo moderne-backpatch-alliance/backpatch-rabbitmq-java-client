@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 5.19.0.1-backpatch-00001
+baseline: v5.19.0+backpatch.baseline
+fixes:
+  - cve: CVE-2026-106121
+    upstream_fix_url: https://github.com/rabbitmq/rabbitmq-java-client/commit/25fad817291feff3195c32620117d295598f8b41
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-106121
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-rabbitmq-java-client/commit/c5a6680
+    basis: backport
+    artifacts:
+      - com.rabbitmq:amqp-client
+    note: New in this release; ported onto 5.19.0; fixed at 5.19.0.1-backpatch-00001 (backpatch-rabbitmq-java-client@c5a6680).
+tests:
+  commit: c5a6680d2ad47cccbcc362f848f8993cc2b5506d
+  command: mvn -B -T1 -P!setup-test-cluster -Dgpg.skip=true -Dit.test=ClientTestSuite -Dfailsafe.failIfNoSpecifiedTests=false -Drabbitmqctl.bin=DOCKER:amqp313-rabbit -Dmaven.test.failure.ignore=true clean verify
+  runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
+  report: amqp-client-5.19.0.1-backpatch-00001-tests.zip
+  report_sha256: a9383db3cb14fa81b0f5f473f029b08afcb67ff645a60f904e54b1559f68025a
+  result: pass
+  note: 212 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors. 1 of 1 of CVE-2026-106121's tests fail without the fix and pass with it (JSONReadWriteTest#truncatedLineCommentShouldThrow). Built and tested on Zulu 8.0.382 (Central's 5.19.0 jar names Build-Jdk-Spec 1.8), the suite against RabbitMQ 3.13.7 (docker.io rabbitmq:3.13, one minor newer than the 3.12 the tag's own CI script starts).
