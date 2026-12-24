@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 5.22.0.1-backpatch-00002
+release: 5.22.0.1-backpatch-00003
 baseline: v5.22.0+backpatch.baseline
 fixes:
   - cve: CVE-2026-106121
@@ -18,12 +18,20 @@ fixes:
     basis: backport
     artifacts:
       - com.rabbitmq:amqp-client
-    note: New in this release; ported onto 5.22.0; fixed at 5.22.0.1-backpatch-00002 (backpatch-rabbitmq-java-client@41072eb..025b01b).
+    note: Carried from 5.22.0.1-backpatch-00002; ported onto 5.22.0; fixed at 5.22.0.1-backpatch-00002 (backpatch-rabbitmq-java-client@41072eb..025b01b).
+  - cve: CVE-2026-106123
+    upstream_fix_url: https://github.com/rabbitmq/rabbitmq-java-client/commit/daca1875cdb8b8c0acce78f71103b21a05478446
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-106123
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-rabbitmq-java-client/compare/f3da471~1...5af3d8f
+    basis: adapted
+    artifacts:
+      - com.rabbitmq:amqp-client
+    note: New in this release; ported onto 5.22.0; fixed at 5.22.0.1-backpatch-00003 (backpatch-rabbitmq-java-client@f3da471..5af3d8f).
 tests:
-  commit: 025b01b2e63dc6ad76c2e3ac2356a445332c45b5
+  commit: 5af3d8fcbf59f264ca8b1b17a59107a4254bbbde
   command: mvn -B -T1 -P!setup-test-cluster -Dgpg.skip=true -Dit.test=ClientTestSuite -Dfailsafe.failIfNoSpecifiedTests=false -Drabbitmqctl.bin=DOCKER:amqp313-rabbit -Dmaven.test.failure.ignore=true clean verify
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: amqp-client-5.22.0.1-backpatch-00002-tests.zip
-  report_sha256: 207bb629829e3411a469cf01149acaed63ec3069ad218a4e28fd12c17fc008ba
+  report: amqp-client-5.22.0.1-backpatch-00003-tests.zip
+  report_sha256: e1aedec675deb3d2f9e40f52e847314e2a5bacda4da890782c249b2353de2658
   result: pass
-  note: 213 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors. 1 of 1 of CVE-2026-63337's tests fail without the fix and pass with it (ProcedureDescriptionTest#returnTypeIsLoadedWithoutBeingInitialized). Built and tested on Zulu 8.0.382 (Central's 5.22.0 jar names Build-Jdk-Spec 1.8), the suite against RabbitMQ 3.13.7 (docker.io rabbitmq:3.13, the broker the tag's own CI script starts).
+  note: 218 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors. 4 of 5 of CVE-2026-106123's tests fail without the fix and pass with it (ConnectionFactoryConfiguratorUriErrorTest#invalidUriDoesNotLeakPassword, ConnectionFactoryConfiguratorUriErrorTest#keyManagementErrorDoesNotLeakPassword, ConnectionFactoryConfiguratorUriErrorTest#noSuchAlgorithmDoesNotLeakPassword, ...). Built and tested on Zulu 8.0.382 (Central's 5.22.0 jar names Build-Jdk-Spec 1.8), the suite against RabbitMQ 3.13.7 (docker.io rabbitmq:3.13, the broker the tag's own CI script starts).
