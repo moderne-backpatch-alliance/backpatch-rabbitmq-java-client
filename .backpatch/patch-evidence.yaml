@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 5.22.0.1-backpatch-00008
+release: 5.22.0.1-backpatch-00009
 baseline: v5.22.0+backpatch.baseline
 fixes:
   - cve: CVE-2026-106121
@@ -66,12 +66,20 @@ fixes:
     basis: adapted
     artifacts:
       - com.rabbitmq:amqp-client
-    note: New in this release; ported onto 5.22.0; fixed at 5.22.0.1-backpatch-00008 (backpatch-rabbitmq-java-client@a4be8bb..da9f38e).
+    note: Carried from 5.22.0.1-backpatch-00008; ported onto 5.22.0; fixed at 5.22.0.1-backpatch-00008 (backpatch-rabbitmq-java-client@a4be8bb..da9f38e).
+  - cve: CVE-2026-63336
+    upstream_fix_url: https://github.com/rabbitmq/rabbitmq-java-client/pull/2001
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-63336
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-rabbitmq-java-client/compare/2829795~1...89ae7b5
+    basis: adapted
+    artifacts:
+      - com.rabbitmq:amqp-client
+    note: New in this release; ported onto 5.22.0; fixed at 5.22.0.1-backpatch-00009 (backpatch-rabbitmq-java-client@2829795..89ae7b5).
 tests:
-  commit: da9f38e064c72b783764a1382d4d3c66c883350b
+  commit: 89ae7b519c5a9a77bcadbda99c6c51dfcb0de28e
   command: mvn -B -T1 -P!setup-test-cluster -Dgpg.skip=true -Dit.test=ClientTestSuite -Dfailsafe.failIfNoSpecifiedTests=false -Drabbitmqctl.bin=DOCKER:amqp313-rabbit -Dmaven.test.failure.ignore=true clean verify
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: amqp-client-5.22.0.1-backpatch-00008-tests.zip
-  report_sha256: ac8847f199bd7998ef1563917f279c8b1ad389ba6867fd8659b10a36768bcefe
+  report: amqp-client-5.22.0.1-backpatch-00009-tests.zip
+  report_sha256: 1ba70e552909455acc6cbea11a08d1d80ce43c189889e87b58eff994daf0647c
   result: pass
-  note: 251 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors. 6 of 11 of CVE-2026-61634's tests fail without the fix and pass with it (InboundFrameMax#bodySizeCapShouldNotPassWhenAboveLimitAndNegotiatedFrameMaxIsUnlimited(int)[1], InboundFrameMax#bodySizeCapShouldNotPassWhenAboveLimitAndNegotiatedFrameMaxIsUnlimited(int)[2], InboundFrameMax#negativeNegotiatedFrameMaxShouldBeRejected, ...). Built and tested on Zulu 8.0.382 (Central's 5.22.0 jar names Build-Jdk-Spec 1.8), the suite against RabbitMQ 3.13.7 (docker.io rabbitmq:3.13, the broker the tag's own CI script starts).
+  note: "257 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors. 5 of 23 of CVE-2026-63336's tests fail without the fix and pass with it (TlsDefaultVerificationTest#amqpsUriRefusesCertificateNotInDefaultTrustStore, TlsDefaultVerificationTest#sslContextFactoryVerifiesHostname, TlsDefaultVerificationTest#useSslProtocolRefusesCertificateNotInDefaultTrustStore, ...). Not in this report: src/test/java/com/rabbitmq/client/test/ssl/UnverifiedConnection.java (SslTestSuite needs a TLS broker; not in this suite); src/test/java/com/rabbitmq/client/test/ssl/NioTlsUnverifiedConnection.java (SslTestSuite needs a TLS broker; not in this suite). Built and tested on Zulu 8.0.382 (Central's 5.22.0 jar names Build-Jdk-Spec 1.8), the suite against RabbitMQ 3.13.7 (docker.io rabbitmq:3.13, the broker the tag's own CI script starts)."
