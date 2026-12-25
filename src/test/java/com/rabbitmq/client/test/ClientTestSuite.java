@@ -85,7 +85,8 @@ import org.junit.platform.suite.api.Suite;
     BlockedConnectionTest.class,
     ValueWriterTest.class,
     ProcedureDescriptionTest.class,
-    ConnectionFactoryConfiguratorUriErrorTest.class
+    ConnectionFactoryConfiguratorUriErrorTest.class,
+    ValueReaderTest.class
 })
 public class ClientTestSuite {
 
