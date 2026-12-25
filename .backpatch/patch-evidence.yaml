@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 5.19.0.1-backpatch-00006
+release: 5.19.0.1-backpatch-00007
 baseline: v5.19.0+backpatch.baseline
 fixes:
   - cve: CVE-2026-106121
@@ -50,12 +50,20 @@ fixes:
     basis: backport
     artifacts:
       - com.rabbitmq:amqp-client
-    note: New in this release; ported onto 5.19.0; fixed at 5.19.0.1-backpatch-00006 (backpatch-rabbitmq-java-client@dadab0e).
+    note: Carried from 5.19.0.1-backpatch-00006; ported onto 5.19.0; fixed at 5.19.0.1-backpatch-00006 (backpatch-rabbitmq-java-client@dadab0e).
+  - cve: CVE-2026-106122
+    upstream_fix_url: https://github.com/rabbitmq/rabbitmq-java-client/commit/b8bd750fa8c90690e859b18d6343b34421309020
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-106122
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-rabbitmq-java-client/commit/63c2dab
+    basis: backport
+    artifacts:
+      - com.rabbitmq:amqp-client
+    note: New in this release; ported onto 5.19.0; fixed at 5.19.0.1-backpatch-00007 (backpatch-rabbitmq-java-client@63c2dab).
 tests:
-  commit: dadab0e53ce3f9a0388fd16d95ab18e0c0d5d4a6
+  commit: 63c2dab47facd3ee341268553ff75d85f3d46e75
   command: mvn -B -T1 -P!setup-test-cluster -Dgpg.skip=true -Dit.test=ClientTestSuite -Dfailsafe.failIfNoSpecifiedTests=false -Drabbitmqctl.bin=DOCKER:amqp313-rabbit -Dmaven.test.failure.ignore=true clean verify
   runtime: OpenJDK 1.8.0_382 (Zulu), Apache Maven, RabbitMQ 3.13.7, on Linux aarch64
-  report: amqp-client-5.19.0.1-backpatch-00006-tests.zip
-  report_sha256: e25338a986d16859dda5be6ae6c2d535fbd1d509bf6a88ebd0cdedc7f6c70249
+  report: amqp-client-5.19.0.1-backpatch-00007-tests.zip
+  report_sha256: 4365f7fe519634481ad7d823731868e365177ff6c3f5d996bcdd09b680a95705
   result: pass
-  note: "228 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors. 2 of 9 of CVE-2026-69220's tests fail without the fix and pass with it (ValueReaderTest#readFieldValueWithExcessiveArrayNestingShouldFailInsteadOfOverflowingTheStack, ValueReaderTest#readFieldValueWithExcessiveTableNestingShouldFailInsteadOfOverflowingTheStack). The suite did not run in the release build itself: it ran in full on a separate Linux aarch64 machine on 24 December, at commit 0d2465a5e5, whose files equal this release's apart from .backpatch, and at the baseline with the same settings. Built and tested on Zulu 8.0.382 (Central's 5.19.0 jar names Build-Jdk-Spec 1.8), the suite against RabbitMQ 3.13.7 (docker.io rabbitmq:3.13, one minor newer than the 3.12 the tag's own CI script starts)."
+  note: "236 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors. 6 of 17 of CVE-2026-106122's tests fail without the fix and pass with it (RpcTest#requestThatCannotBeProcessedIsNotRequeued, RpcTest#serverKeepsRunningWhenHandlerFails, RpcTest#serverKeepsRunningWhenSeveralHandlerCallsFail, ...). The suite did not run in the release build itself: it ran in full on a separate Linux aarch64 machine on 24 December, at commit 8a0855d821, whose files equal this release's apart from .backpatch, and at the baseline with the same settings. Built and tested on Zulu 8.0.382 (Central's 5.19.0 jar names Build-Jdk-Spec 1.8), the suite against RabbitMQ 3.13.7 (docker.io rabbitmq:3.13, one minor newer than the 3.12 the tag's own CI script starts)."
