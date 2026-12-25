@@ -84,7 +84,8 @@ import org.junit.platform.suite.api.Suite;
     AMQConnectionRefreshCredentialsTest.class,
     BlockedConnectionTest.class,
     ValueWriterTest.class,
-    ProcedureDescriptionTest.class
+    ProcedureDescriptionTest.class,
+    ConnectionFactoryConfiguratorUriErrorTest.class
 })
 public class ClientTestSuite {
 
