@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 5.17.1.1-backpatch-00001
+release: 5.17.1.1-backpatch-00002
 baseline: v5.17.1+backpatch.baseline
 fixes:
   - cve: CVE-2026-106121
@@ -10,12 +10,20 @@ fixes:
     basis: backport
     artifacts:
       - com.rabbitmq:amqp-client
-    note: New in this release; ported onto 5.17.1; fixed at 5.17.1.1-backpatch-00001 (backpatch-rabbitmq-java-client@57f42e2).
+    note: Carried from 5.17.1.1-backpatch-00001; ported onto 5.17.1; fixed at 5.17.1.1-backpatch-00001 (backpatch-rabbitmq-java-client@57f42e2).
+  - cve: CVE-2026-63337
+    upstream_fix_url: https://github.com/rabbitmq/rabbitmq-java-client/pull/2002
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-63337
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-rabbitmq-java-client/compare/a896ffd~1...4ac0a8a
+    basis: backport
+    artifacts:
+      - com.rabbitmq:amqp-client
+    note: New in this release; ported onto 5.17.1; fixed at 5.17.1.1-backpatch-00002 (backpatch-rabbitmq-java-client@a896ffd..4ac0a8a).
 tests:
-  commit: 57f42e222237e8fc2a33bbe4015e526f28b45f8c
+  commit: 4ac0a8a171d59b69b03fd0b63f30f8794fb23473
   command: mvn -B -T1 -P!setup-test-cluster -Dgpg.skip=true -Dit.test=ClientTestSuite -Dfailsafe.failIfNoSpecifiedTests=false -Drabbitmqctl.bin=DOCKER:amqp313-rabbit -Dmaven.test.failure.ignore=true clean verify
   runtime: OpenJDK 1.8.0_382 (Zulu), Apache Maven, RabbitMQ 3.13.7, on Linux aarch64
-  report: amqp-client-5.17.1.1-backpatch-00001-tests.zip
-  report_sha256: 827fd14e30e52f1d5bc7f1e902614370733efc65d3375fb02c56dc63b59b230c
+  report: amqp-client-5.17.1.1-backpatch-00002-tests.zip
+  report_sha256: dd740f0eef0f0624cb909e086a7d496cdb24e6cc8f857322ba6f90bd24fa54bb
   result: pass
-  note: "208 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors. 1 of 1 of CVE-2026-106121's tests fail without the fix and pass with it (JSONReadWriteTest#truncatedLineCommentShouldThrow). The suite did not run in the release build itself: it ran in full on a separate Linux aarch64 machine on 24 December, at commit 1649c63907, whose files equal this release's apart from .backpatch, and at the baseline with the same settings. Built and tested on Zulu 8.0.382 (Central's 5.17.1 jar names Build-Jdk-Spec 1.8), the suite against RabbitMQ 3.13.7 (docker.io rabbitmq:3.13)."
+  note: "209 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors. 1 of 1 of CVE-2026-63337's tests fail without the fix and pass with it (ProcedureDescriptionTest#returnTypeIsLoadedWithoutBeingInitialized). The suite did not run in the release build itself: it ran in full on a separate Linux aarch64 machine on 24 December, at commit a18d24b796, whose files equal this release's apart from .backpatch, and at the baseline with the same settings. Built and tested on Zulu 8.0.382 (Central's 5.17.1 jar names Build-Jdk-Spec 1.8), the suite against RabbitMQ 3.13.7 (docker.io rabbitmq:3.13)."
