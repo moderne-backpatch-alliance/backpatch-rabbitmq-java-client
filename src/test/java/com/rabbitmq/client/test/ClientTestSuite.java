@@ -82,7 +82,8 @@ import org.junit.platform.suite.api.Suite;
     OAuth2ClientCredentialsGrantCredentialsProviderTest.class,
     RefreshCredentialsTest.class,
     AMQConnectionRefreshCredentialsTest.class,
-    ProcedureDescriptionTest.class
+    ProcedureDescriptionTest.class,
+    ConnectionFactoryConfiguratorUriErrorTest.class
 })
 public class ClientTestSuite {
 
